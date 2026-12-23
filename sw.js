@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "my-deen-v1";
+const CACHE_NAME = "my-deen-v2";
 const FILES = [
   "./",
   "./index.html",
