@@ -42,7 +42,39 @@ button{background:#174b38;color:white;border:0;padding:12px;border-radius:9px}
 <h2>🤲 Daily Character</h2>
 <div id="character"></div>
 </div>
-<button onclick="resetDay()">Reset today's checklist</button>
+<button onclick="resetDay()">Reset today's checklist</button> 
+  
+<div class="card">
+<h2>🤲 Morning & Evening Adhkar</h2>
+<p>Remember Allah in the morning and evening.</p>
+
+<h3>🌅 Morning Adhkar</h3>
+
+<div class="task">
+<strong>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</strong>
+<p>SubhanAllahi wa bihamdihi</p>
+<p>Glory be to Allah and praise Him.</p>
+<button onclick="countDhikr('morning1',100)">Count: <span id="morning1">0</span> / 100</button>
+</div>
+
+<div class="task">
+<strong>بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</strong>
+<p>Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-Sami'ul-Alim.</p>
+<p>In the name of Allah, with whose name nothing can cause harm on earth or in heaven, and He is the All-Hearing, All-Knowing.</p>
+<button onclick="countDhikr('morning2',3)">Count: <span id="morning2">0</span> / 3</button>
+</div>
+
+<h3>🌙 Evening Adhkar</h3>
+
+<div class="task">
+<strong>أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</strong>
+<p>A'udhu bi kalimatillahit-tammati min sharri ma khalaq.</p>
+<p>I seek refuge in the perfect words of Allah from the evil of what He has created.</p>
+<button onclick="countDhikr('evening1',3)">Count: <span id="evening1">0</span> / 3</button>
+</div>
+
+</div>
+
 <script>
 document.getElementById("date").textContent=new Date().toDateString();
 const groups={
