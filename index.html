@@ -62,14 +62,44 @@ button{background:#174b38;color:white;border:0;padding:12px;border-radius:9px}
 <p>Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-Sami'ul-Alim.</p>
 <p>In the name of Allah, with whose name nothing can cause harm on earth or in heaven, and He is the All-Hearing, All-Knowing.</p>
 <button onclick="countDhikr('morning2',3)">Count: <span id="morning2">0</span> / 3</button>
-</div>
+</div> 
+<div class="task">
+<strong>Read Surah Al-Ikhlas, Al-Falaq and An-Nas</strong>
+<p>قُلْ هُوَ اللَّهُ أَحَدٌ</p>
+<p>Surah Al-Ikhlas (112)</p>
+<p>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ</p>
+<p>Surah Al-Falaq (113)</p>
+<p>قُلْ أَعُوذُ بِرَبِّ النَّاسِ</p>
+<p>Surah An-Nas (114)</p>
+<p>Read each Surah three times in the morning.</p>
+<p>Reference: Abu Dawud 5082, At-Tirmidhi 3575.</p>
+<button onclick="countDhikr('morning3',3)">Completed rounds: <span id="morning3">0</span> / 3</button>
+</div>  
+  <div class="task">
+<strong>سَيِّدُ الِاسْتِغْفَارِ</strong>
+<p>اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</p>
+<p>Allahumma anta Rabbi, la ilaha illa anta, khalaqtani wa ana abduka, wa ana ala ahdika wa wadika mastata'tu, audhu bika min sharri ma sana'tu, abu'u laka bi nimatika alayya, wa abu'u bidhanbi, faghfir li, fa innahu la yaghfirudh-dhunuba illa anta.</p>
+<p>O Allah, You are my Lord. None has the right to be worshipped except You. You created me and I am Your servant. I seek refuge in You from the evil I have done. I acknowledge Your blessings and my sins, so forgive me, for none forgives sins except You.</p>
+<p>Reference: Sahih al-Bukhari 6306.</p>
+<button onclick="countDhikr('morning4',1)">Completed: <span id="morning4">0</span> / 1</button>
+  </div> 
+  <div class="task">
+<strong>Morning protection dua</strong>
+<p>اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ</p>
+<p>Allahumma inni as'alukal-'afwa wal-'afiyah fid-dunya wal-akhirah.</p>
+<p>O Allah, I ask You for pardon and well-being in this world and the Hereafter.</p>
+<p>Reference: Sunan Abi Dawud 5074.</p>
+<button onclick="countDhikr('morning5',1)">Completed: <span id="morning5">0</span> / 1</button>
+</div> 
+  
 
 <h3>🌙 Evening Adhkar</h3>
 
 <div class="task">
 <strong>أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</strong>
 <p>A'udhu bi kalimatillahit-tammati min sharri ma khalaq.</p>
-<p>I seek refuge in the perfect words of Allah from the evil of what He has created.</p>
+<p>I seek refuge in the perfect words of Allah from the e
+vil of what He has created.</p>
 <button onclick="countDhikr('evening1',3)">Count: <span id="evening1">0</span> / 3</button>
 </div>
 
@@ -119,7 +149,7 @@ function countDhikr(id, max) {
 }
 
 function loadDhikr() {
-  ["morning1", "morning2", "evening1"].forEach(id => {
+  ["morning1", "morning2", "morning3", "morning4", "morning5", "evening1"].forEach(id => {
     const key = "dhikr-" + today + "-" + id;
     document.getElementById(id).textContent =
       localStorage.getItem(key) || 0;
