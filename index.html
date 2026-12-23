@@ -102,7 +102,36 @@ button{background:#174b38;color:white;border:0;padding:12px;border-radius:9px}
 vil of what He has created.</p>
 <button onclick="countDhikr('evening1',3)">Count: <span id="evening1">0</span> / 3</button>
 </div>
+<div class="task">
+<strong>المعوذات — The three protective Surahs</strong>
 
+<p><strong>سورة الإخلاص</strong></p>
+<p>قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ</p>
+
+<p><strong>سورة الفلق</strong></p>
+<p>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</p>
+
+<p><strong>سورة الناس</strong></p>
+<p>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ</p>
+
+<p>Read each Surah three times in the evening.</p>
+<p>Reference: Sunan Abi Dawud 5082; Jami' at-Tirmidhi 3575.</p>
+
+<button onclick="countDhikr('evening2',3)">Completed rounds: <span id="evening2">0</span> / 3</button>
+</div> 
+  <div class="task">
+<strong>سَيِّدُ الِاسْتِغْفَارِ — Master supplication for forgiveness</strong>
+
+<p>اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</p>
+
+<p>Allahumma anta Rabbi, la ilaha illa anta, khalaqtani wa ana abduka, wa ana ala ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bini'matika alayya, wa abu'u bidhanbi, faghfir li, fa innahu la yaghfirudh-dhunuba illa anta.</p>
+
+<p>O Allah, You are my Lord. None has the right to be worshipped except You. You created me and I am Your servant. I seek refuge in You from the evil I have done. I acknowledge Your blessings and my sins, so forgive me, for none forgives sins except You.</p>
+
+<p>Reference: Sahih al-Bukhari 6306.</p>
+
+<button onclick="countDhikr('evening3',1)">Completed: <span id="evening3">0</span> / 1</button>
+</div>
 </div>
 
 <script>
@@ -149,7 +178,7 @@ function countDhikr(id, max) {
 }
 
 function loadDhikr() {
-  ["morning1", "morning2", "morning3", "morning4", "morning5", "evening1"].forEach(id => {
+  ["morning1", "morning2", "morning3", "morning4", "morning5", "evening1", "evening2", "evening3"].forEach(id => {
     const key = "dhikr-" + today + "-" + id;
     document.getElementById(id).textContent =
       localStorage.getItem(key) || 0;
