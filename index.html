@@ -105,6 +105,29 @@ location.reload();
 }}
 Object.keys(groups).forEach(k=>build(k,groups[k]));
 update();
+  
+function countDhikr(id, max) {
+  const key = "dhikr-" + today + "-" + id;
+  let count = Number(localStorage.getItem(key) || 0);
+
+  if (count < max) {
+    count++;
+    localStorage.setItem(key, count);
+  }
+
+  document.getElementById(id).textContent = count;
+}
+
+function loadDhikr() {
+  ["morning1", "morning2", "evening1"].forEach(id => {
+    const key = "dhikr-" + today + "-" + id;
+    document.getElementById(id).textContent =
+      localStorage.getItem(key) || 0;
+  });
+}
+
+loadDhikr();
+
 </script> 
   <script>
 if ("serviceWorker" in navigator) {
