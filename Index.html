@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Deen</title>
+<title>My Deen</title> 
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#174b38">
 <style>
 body{font-family:Arial;background:#f3f5ef;color:#26382d;margin:0;padding:20px}
 header{background:#174b38;color:white;padding:24px;border-radius:18px;text-align:center}
@@ -71,6 +73,11 @@ location.reload();
 }}
 Object.keys(groups).forEach(k=>build(k,groups[k]));
 update();
+</script> 
+  <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
 </script>
 </body>
 </html>
