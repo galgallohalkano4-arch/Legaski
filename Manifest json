@@ -1,0 +1,11 @@
+
+{
+  "name": "My Deen",
+  "short_name": "My Deen",
+  "description": "My daily Islamic worship and progress tracker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f5ef",
+  "theme_color": "#174b38",
+  "orientation": "portrait"
+}
