@@ -371,7 +371,14 @@ showAdhkar("morning");
 
 <script>
 document.getElementById("date").textContent=new Date().toDateString();
-const groups={
+const groups={ 
+  const hijriDate = new Intl.DateTimeFormat("en-GB-u-ca-islamic-umalqura", {
+  day: "numeric",
+  month: "long",
+  year: "numeric"
+}).format(new Date());
+
+document.getElementById("hijri-date").textContent = hijriDate + " AH";
 tasks:["Fajr","Dhuhr","Asr","Maghrib","Isha","Witr"],
 extras:["Morning adhkar","Evening adhkar","Read Quran","Understand Quran meaning","Make daily dua","Seek forgiveness (Istighfar)"],
 character:["Be kind to parents","Give charity","Avoid backbiting","Guard my eyes and tongue","Make sincere tawbah"]
