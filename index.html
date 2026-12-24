@@ -374,18 +374,32 @@ showAdhkar("morning");
 document.getElementById("date").textContent =
   new Date().toDateString();
 
-const hijriDate = new Intl.DateTimeFormat(
-  "en-SA-u-ca-islamic-umalqura",
-  {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Africa/Nairobi"
-  }
-).format(new Date());
+async function updateHijriDate() {
+  const now = new Date();
 
-document.getElementById("hijri-date").textContent =
-  hijriDate.replace(/ AH| CE| AD| BC/g, "") + " AH";
+  const day = String(now.getDate()).padStart(2, "0");
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const year = now.getFullYear();
+
+  const date = `${day}-${month}-${year}`;
+
+  try {
+    const response = await fetch(
+      `https://api.aladhan.com/v1/gToH/${date}?calendarMethod=UAQ`
+    );
+
+    const result = await response.json();
+    const hijri = result.data.hijri;
+
+    document.getElementById("hijri-date").textContent =
+      `${hijri.month.en} ${hijri.day} ${hijri.year} AH`;
+  } catch (error) {
+    document.getElementById("hijri-date").textContent =
+      "Hijri date unavailable";
+  }
+}
+
+updateHijriDate();
 
 const groups = {
   tasks: ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha", "Witr"],
