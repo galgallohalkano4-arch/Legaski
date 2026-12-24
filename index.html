@@ -327,6 +327,20 @@ button{background:#174b38;color:white;border:0;padding:12px;border-radius:9px}
 <button onclick="resetDay()">Reset today's checklist</button> 
 
 
+<div class="card">
+  <h2>📿 Digital Tasbih</h2>
+  <p>Remember Allah throughout your day.</p>
+
+  <h1 id="tasbihCount" style="text-align:center;font-size:55px;">0</h1>
+
+  <p style="text-align:center;">Your Dhikr Count</p>
+
+  <div style="text-align:center;">
+    <button onclick="countTasbih()">📿 Count</button>
+    <button onclick="resetTasbih()">Reset</button>
+  </div>
+</div>
+
 
 <div class="card">
 <h2>🤲 My Deen — Adhkar Library</h2>
@@ -833,6 +847,23 @@ function loadQuranHistory() {
 
 loadQuranHistory();
 loadDhikr();
+  
+let tasbih = Number(localStorage.getItem("tasbihCount")) || 0;
+
+document.getElementById("tasbihCount").textContent = tasbih;
+
+function countTasbih() {
+  tasbih++;
+  localStorage.setItem("tasbihCount", tasbih);
+  document.getElementById("tasbihCount").textContent = tasbih;
+}
+
+function resetTasbih() {
+  tasbih = 0;
+  localStorage.setItem("tasbihCount", tasbih);
+  document.getElementById("tasbihCount").textContent = tasbih;
+}
+
 </script>
 
 
