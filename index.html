@@ -369,65 +369,98 @@ showAdhkar("morning");
 </script>
 
 
-<script>
-document.getElementById("date").textContent=new Date().toDateString();
-const groups={ 
-  const hijriDate = new Intl.DateTimeFormat("en-GB-u-ca-islamic-umalqura", {
-  day: "numeric",
-  month: "long",
-  year: "numeric"
-}).format(new Date());
 
-document.getElementById("hijri-date").textContent = hijriDate + " AH";
-tasks:["Fajr","Dhuhr","Asr","Maghrib","Isha","Witr"],
-extras:["Morning adhkar","Evening adhkar","Read Quran","Understand Quran meaning","Make daily dua","Seek forgiveness (Istighfar)"],
-character:["Be kind to parents","Give charity","Avoid backbiting","Guard my eyes and tongue","Make sincere tawbah"]
+<script>
+document.getElementById("date").textContent =
+  new Date().toDateString();
+
+const hijriDate = new Intl.DateTimeFormat(
+  "en-GB-u-ca-islamic-umalqura",
+  {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }
+).format(new Date());
+
+document.getElementById("hijri-date").textContent =
+  hijriDate + " AH";
+
+const groups = {
+  tasks: ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha", "Witr"],
+  extras: [
+    "Morning adhkar",
+    "Evening adhkar",
+    "Read Quran",
+    "Understand Quran meaning",
+    "Make daily dua",
+    "Seek forgiveness (Istighfar)"
+  ],
+  character: [
+    "Be kind to parents",
+    "Give charity",
+    "Avoid backbiting",
+    "Guard my eyes and tongue",
+    "Make sincere tawbah"
+  ]
 };
-const today=new Date().toDateString();
-function build(id,items){
-let saved=JSON.parse(localStorage.getItem(today+id)||"{}");
-document.getElementById(id).innerHTML=items.map((x,i)=>`<label class="task"><input type="checkbox" ${saved[i]?"checked":""} onchange="save('${id}',${i},this.checked)">${x}</label>`).join("");
+
+const today = new Date().toDateString();
+
+function build(id, items) {
+  let saved = JSON.parse(localStorage.getItem(today + id) || "{}");
+  document.getElementById(id).innerHTML = items.map((x, i) =>
+    `<label class="task"><input type="checkbox" ${saved[i] ? "checked" : ""} onchange="save('${id}',${i},this.checked)">${x}</label>`
+  ).join("");
 }
-function save(id,i,v){
-let s=JSON.parse(localStorage.getItem(today+id)||"{}");
-s[i]=v;localStorage.setItem(today+id,JSON.stringify(s));update();
+
+function save(id, i, v) {
+  let s = JSON.parse(localStorage.getItem(today + id) || "{}");
+  s[i] = v;
+  localStorage.setItem(today + id, JSON.stringify(s));
+  update();
 }
-function update(){
-let boxes=[...document.querySelectorAll('input[type=checkbox]')];
-let done=boxes.filter(x=>x.checked).length;
-let pct=Math.round(done/boxes.length*100);
-document.getElementById("progress").textContent=pct+"% completed";
-document.getElementById("bar").value=pct;
+
+function update() {
+  let boxes = [...document.querySelectorAll(
+    '#tasks input[type=checkbox], #extras input[type=checkbox], #character input[type=checkbox]'
+  )];
+  let done = boxes.filter(x => x.checked).length;
+  let pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+  document.getElementById("progress").textContent = pct + "% completed";
+  document.getElementById("bar").value = pct;
 }
-function resetDay(){
-if(confirm("Reset today's checklist?")){
-Object.keys(groups).forEach(k=>localStorage.removeItem(today+k));
-location.reload();
-}}
-Object.keys(groups).forEach(k=>build(k,groups[k]));
+
+function resetDay() {
+  if (confirm("Reset today's checklist?")) {
+    Object.keys(groups).forEach(k => localStorage.removeItem(today + k));
+    location.reload();
+  }
+}
+
+Object.keys(groups).forEach(k => build(k, groups[k]));
 update();
-  
+
 function countDhikr(id, max) {
   const key = "dhikr-" + today + "-" + id;
   let count = Number(localStorage.getItem(key) || 0);
-
   if (count < max) {
     count++;
     localStorage.setItem(key, count);
   }
-
   document.getElementById(id).textContent = count;
 }
 
 function loadDhikr() {
   ["morning1", "morning2", "morning3", "morning4", "morning5", "evening1", "evening2", "evening3"].forEach(id => {
     const key = "dhikr-" + today + "-" + id;
-    document.getElementById(id).textContent =
-      localStorage.getItem(key) || 0;
+    document.getElementById(id).textContent = localStorage.getItem(key) || 0;
   });
 }
 
 loadDhikr();
+</script>
+
 
 </script> 
   <script>
