@@ -295,6 +295,35 @@ button{background:#174b38;color:white;border:0;padding:12px;border-radius:9px}
   </div>
 </section>
 
+
+<section style="margin-top:25px;">
+  <h2>📖 Quran Tracker</h2>
+
+  <div style="background:#f0f8f2;padding:15px;border-radius:12px;">
+
+    <h3>My Daily Quran Reading</h3>
+
+    <label>Choose Surah:</label>
+    <select id="quran-surah" style="width:100%;padding:10px;margin:8px 0;">
+      <option value="">Select a Surah</option>
+    </select>
+
+    <label>Starting Ayah:</label>
+    <input id="quran-start" type="number" min="1" placeholder="e.g. 1" style="width:100%;padding:10px;margin:8px 0;">
+
+    <label>Ending Ayah:</label>
+    <input id="quran-end" type="number" min="1" placeholder="e.g. 10" style="width:100%;padding:10px;margin:8px 0;">
+
+    <button onclick="saveQuranReading()" style="width:100%;padding:12px;background:#16834a;color:white;border:0;border-radius:8px;margin-top:10px;">
+      Save Quran Reading
+    </button>
+
+    <h3>📚 My Reading History</h3>
+    <div id="quran-history"></div>
+
+  </div>
+</section>
+  
 <button onclick="resetDay()">Reset today's checklist</button> 
 
 
@@ -726,6 +755,85 @@ function loadDhikr() {
 }
 
 loadDhikr();
+  
+const surahNames = [
+"Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa","Al-Ma'idah",
+"Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus",
+"Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr",
+"An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha",
+"Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan",
+"Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum",
+"Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir",
+"Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir",
+"Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah",
+"Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf",
+"Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman",
+"Al-Waqi'ah","Al-Hadid","Al-Mujadilah","Al-Hashr","Al-Mumtahanah",
+"As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq",
+"At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij",
+"Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah",
+"Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa",
+"At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj",
+"At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad",
+"Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin",
+"Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat",
+"Al-Qari'ah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil",
+"Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr",
+"Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"
+];
+
+const surahSelect = document.getElementById("quran-surah");
+
+surahNames.forEach((name, index) => {
+  const option = document.createElement("option");
+  option.value = index + 1;
+  option.textContent = (index + 1) + ". " + name;
+  surahSelect.appendChild(option);
+});
+
+function saveQuranReading() {
+  const surah = document.getElementById("quran-surah");
+  const start = Number(document.getElementById("quran-start").value);
+  const end = Number(document.getElementById("quran-end").value);
+
+  if (!surah.value || !start || !end || start < 1 || end < start) {
+    alert("Please select a Surah and enter valid ayah numbers.");
+    return;
+  }
+
+  const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
+
+  history.unshift({
+    surah: surah.options[surah.selectedIndex].text,
+    start: start,
+    end: end,
+    date: new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem("quran-readings", JSON.stringify(history));
+
+  document.getElementById("quran-start").value = "";
+  document.getElementById("quran-end").value = "";
+
+  loadQuranHistory();
+  alert("Your Quran reading has been saved!");
+}
+
+function loadQuranHistory() {
+  const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
+
+  document.getElementById("quran-history").innerHTML =
+    history.length ? history.map(item =>
+      `<p style="padding:8px;border-bottom:1px solid #ddd;">
+        <b>${item.surah}</b><br>
+        Ayahs ${item.start}–${item.end}<br>
+        <small>${item.date}</small>
+      </p>`
+    ).join("") : "<p>No reading recorded yet. Start today!</p>";
+}
+
+loadQuranHistory();
+
 </script>
 
 
