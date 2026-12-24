@@ -375,15 +375,20 @@ document.getElementById("date").textContent =
   new Date().toDateString();
 
 
-const hijriDate = new Intl.DateTimeFormat("en", {
-  calendar: "islamic-umalqura",
-  day: "numeric",
-  month: "long",
-  year: "numeric"
-}).format(new Date());
+
+const hijriDate = new Intl.DateTimeFormat(
+  "en-SA-u-ca-islamic-umalqura-nu-latn",
+  {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Africa/Nairobi"
+  }
+).format(new Date());
 
 document.getElementById("hijri-date").textContent =
-  hijriDate + " AH";
+  hijriDate.replace(/ AH| CE| AD| BC/g, "") + " AH";
+
 
 
 const groups = {
