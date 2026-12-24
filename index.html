@@ -374,10 +374,8 @@ showAdhkar("morning");
 document.getElementById("date").textContent =
   new Date().toDateString();
 
-
-
 const hijriDate = new Intl.DateTimeFormat(
-  "en-SA-u-ca-islamic-umalqura-nu-latn",
+  "en-SA-u-ca-islamic-umalqura",
   {
     day: "numeric",
     month: "long",
@@ -388,8 +386,6 @@ const hijriDate = new Intl.DateTimeFormat(
 
 document.getElementById("hijri-date").textContent =
   hijriDate.replace(/ AH| CE| AD| BC/g, "") + " AH";
-
-
 
 const groups = {
   tasks: ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha", "Witr"],
