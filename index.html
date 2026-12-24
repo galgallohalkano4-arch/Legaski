@@ -327,15 +327,36 @@ button{background:#174b38;color:white;border:0;padding:12px;border-radius:9px}
 <button onclick="resetDay()">Reset today's checklist</button> 
 
 
+
 <div class="card">
   <h2>📿 Digital Tasbih</h2>
   <p>Remember Allah throughout your day.</p>
 
-  <h1 id="tasbihCount" style="text-align:center;font-size:55px;">0</h1>
+  <label for="dhikrChoice">Choose your Dhikr</label>
+  <select id="dhikrChoice" onchange="changeDhikr()">
+    <option value="SubhanAllah">سُبْحَانَ اللَّهِ — SubhanAllah</option>
+    <option value="Alhamdulillah">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
+    <option value="AllahuAkbar">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
+  </select>
 
+  <h1 id="tasbihCount" style="text-align:center;font-size:55px;">0</h1>
   <p style="text-align:center;">Your Dhikr Count</p>
 
-  <div style="text-align:center;">
+  <label for="tasbihTarget">Daily target</label>
+  <select id="tasbihTarget" onchange="changeTarget()">
+    <option value="33">33</option>
+    <option value="100" selected>100</option>
+    <option value="500">500</option>
+    <option value="1000">1000</option>
+  </select>
+
+  <p id="tasbihProgress" style="text-align:center;">0 / 100</p>
+
+  <div style="background:#ddd;border-radius:20px;height:12px;">
+    <div id="tasbihBar" style="background:#269b68;width:0%;height:12px;border-radius:20px;"></div>
+  </div>
+
+  <div style="text-align:center;margin-top:15px;">
     <button onclick="countTasbih()">📿 Count</button>
     <button onclick="resetTasbih()">Reset</button>
   </div>
@@ -849,21 +870,62 @@ function loadQuranHistory() {
 loadQuranHistory();
 // loadDhikr(); 
   
-let tasbih = Number(localStorage.getItem("tasbihCount")) || 0;
 
-document.getElementById("tasbihCount").textContent = tasbih;
+let currentDhikr = localStorage.getItem("selectedDhikr") || "SubhanAllah";
+let tasbihTarget = Number(localStorage.getItem("tasbihTarget")) || 100;
+
+function getTasbihCount() {
+  const key = "tasbih_" + currentDhikr;
+
+  if (localStorage.getItem(key) === null && currentDhikr === "SubhanAllah") {
+    return Number(localStorage.getItem("tasbihCount")) || 0;
+  }
+
+  return Number(localStorage.getItem(key)) || 0;
+}
+
+function updateTasbihDisplay() {
+  const count = getTasbihCount();
+
+  document.getElementById("tasbihCount").textContent = count;
+  document.getElementById("tasbihProgress").textContent =
+    count + " / " + tasbihTarget;
+
+  const percentage = Math.min((count / tasbihTarget) * 100, 100);
+
+  document.getElementById("tasbihBar").style.width = percentage + "%";
+}
 
 function countTasbih() {
-  tasbih++;
-  localStorage.setItem("tasbihCount", tasbih);
-  document.getElementById("tasbihCount").textContent = tasbih;
+  const key = "tasbih_" + currentDhikr;
+  const count = getTasbihCount() + 1;
+
+  localStorage.setItem(key, count);
+  updateTasbihDisplay();
 }
 
 function resetTasbih() {
-  tasbih = 0;
-  localStorage.setItem("tasbihCount", tasbih);
-  document.getElementById("tasbihCount").textContent = tasbih;
+  localStorage.setItem("tasbih_" + currentDhikr, 0);
+  updateTasbihDisplay();
 }
+
+function changeDhikr() {
+  currentDhikr = document.getElementById("dhikrChoice").value;
+  localStorage.setItem("selectedDhikr", currentDhikr);
+  updateTasbihDisplay();
+}
+
+function changeTarget() {
+  tasbihTarget = Number(document.getElementById("tasbihTarget").value);
+  localStorage.setItem("tasbihTarget", tasbihTarget);
+  updateTasbihDisplay();
+}
+
+document.getElementById("dhikrChoice").value = currentDhikr;
+document.getElementById("tasbihTarget").value = tasbihTarget;
+
+updateTasbihDisplay();
+
 
 </script>
 
