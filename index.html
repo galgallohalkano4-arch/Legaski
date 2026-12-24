@@ -844,7 +844,8 @@ function loadQuranHistory() {
       </p>`
     ).join("") : "<p>No reading recorded yet. Start today!</p>";
 }
-
+<script>
+  
 loadQuranHistory();
 loadDhikr();
   
@@ -866,9 +867,7 @@ function resetTasbih() {
 
 </script>
 
-
-</script> 
-  <script>
+ <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");
 }
