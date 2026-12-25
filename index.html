@@ -158,10 +158,36 @@ html {
     font-size: 11px;
   }
 }
-  
+/* MY DEEN PAGE NAVIGATION */
+
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+}
+
+.home-view {
+  display: block;
+} 
+  .home-view.hidden {
+  display: none;
+  } 
+
+.back-button {
+  background: #d4af37;
+  color: #002b1b;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  }   
 </style> 
 </head>
-<body>
+<body> 
+ <div id="home-page" class="home-view">  
 <header>
 <h1>🕌 My Deen</h1>
 <p>Strengthen your relationship with Allah</p>
@@ -171,56 +197,80 @@ html {
   
 <div class="dashboard">
 
-  <a href="#salah" class="home-tile">
-    🕌
-    <span>Daily Salah</span>
+  <a href="#salah-page" class="home-tile">
+    🕌<span>Daily Salah</span>
   </a>
 
-  <a href="#quran-tracker" class="home-tile">
-    📖
-    <span>Quran Tracker</span>
+  <a href="#quran-page" class="home-tile">
+    📖<span>Quran Tracker</span>
   </a>
 
-  <a href="#adhkar" class="home-tile">
-    📿
-    <span>Adhkar Library</span>
+  <a href="#adhkar-page" class="home-tile">
+    📿<span>Adhkar Library</span>
   </a>
 
-  <a href="#dua-library" class="home-tile">
-    🤲
-    <span>Dua Library</span>
+  <a href="#dua-page" class="home-tile">
+    🤲<span>Dua Library</span>
   </a>
 
   <a href="#tasbih" class="home-tile">
-    📿
-    <span>Digital Tasbih</span>
+    📿<span>Digital Tasbih</span>
   </a>
 
-  <a href="#character-card" class="home-tile">
-    💚
-    <span>Daily Character</span>
+  <a href="#character-page" class="home-tile">
+    💚<span>Daily Character</span>
   </a>
+
+</div> 
+   <div class="card" id="tasbih"> 
+  <h2>📿 Digital Tasbih</h2>
+  <p>Remember Allah throughout your day.</p>
+
+  <label for="dhikrChoice">Choose your Dhikr</label>
+  <select id="dhikrChoice" onchange="changeDhikr()">
+    <option value="SubhanAllah">سُبْحَانَ اللَّهِ — SubhanAllah</option>
+    <option value="Alhamdulillah">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
+    <option value="AllahuAkbar">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
+  </select>
+
+  <h1 id="tasbihCount" style="text-align:center;font-size:55px;">0</h1>
+  <p style="text-align:center;">Your Dhikr Count</p>
+
+
+    <div style="text-align:center;margin-top:15px;">
+  <button onclick="countTasbih()">📿 Count</button>
+  <button onclick="resetTasbih()">Reset</button>
+    </div>
+  </div>
 
 </div>
+
+<div id="salah-page" class="page-view"> 
+  
+<button class="back-button" onclick="goHome()">← Back Home</button>
 
 <div class="card">
 <h2>Today's Progress</h2>
 <p id="progress">0% completed</p>
 <progress id="bar" value="0" max="100" style="width:100%"></progress>
 </div>
+
 <div class="card">
 <h2>🕋 Daily Salah</h2>
 <div id="tasks"></div>
 </div>
+
 <div class="card">
 <h2>📖 Quran & Dhikr</h2>
 <div id="extras"></div>
 </div>
-<div class="card" id="character-card">
-<h2>🤲 Daily Character</h2>
-<div id="character"></div>
+<button onclick="resetDay()">Reset today's checklist</button>
 </div> 
-<section style="margin-top:25px;">
+  <div id="dua-page" class="page-view">
+
+<button class="back-button" onclick="goHome()">← Back Home</button> 
+<section style="margin-top:25px;"> 
+
   <h2>🤲 Dua Library</h2>
 
   <div style="background:#f0f8f2;padding:15px;border-radius:12px;margin-bottom:15px;">
@@ -469,7 +519,11 @@ html {
       <p><b>Reference:</b> Quran 43:13–14.</p>
     </details>
 
-  </div>
+  </div> 
+</div> 
+  <div id="quran-page" class="page-view">
+
+<button class="back-button" onclick="goHome()">← Back Home</button>
 </section>
 
 
@@ -500,47 +554,18 @@ html {
 
   </div>
 </section>
+  </div> 
   
-<button onclick="resetDay()">Reset today's checklist</button> 
 
 
 
-<div class="card">
-  <h2>📿 Digital Tasbih</h2>
-  <p>Remember Allah throughout your day.</p>
-
-  <label for="dhikrChoice">Choose your Dhikr</label>
-  <select id="dhikrChoice" onchange="changeDhikr()">
-    <option value="SubhanAllah">سُبْحَانَ اللَّهِ — SubhanAllah</option>
-    <option value="Alhamdulillah">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
-    <option value="AllahuAkbar">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
-  </select>
-
-  <h1 id="tasbihCount" style="text-align:center;font-size:55px;">0</h1>
-  <p style="text-align:center;">Your Dhikr Count</p>
-
-  <label for="tasbihTarget">Daily target</label>
-  <select id="tasbihTarget" onchange="changeTarget()">
-    <option value="33">33</option>
-    <option value="100" selected>100</option>
-    <option value="500">500</option>
-    <option value="1000">1000</option>
-  </select>
-
-  <p id="tasbihProgress" style="text-align:center;">0 / 100</p>
-
-  <div style="background:#ddd;border-radius:20px;height:12px;">
-    <div id="tasbihBar" style="background:#269b68;width:0%;height:12px;border-radius:20px;"></div>
-  </div>
-
-  <div style="text-align:center;margin-top:15px;">
-    <button onclick="countTasbih()">📿 Count</button>
-    <button onclick="resetTasbih()">Reset</button>
-  </div>
-</div>
 
 
-<div class="card">
+
+<div id="adhkar-page" class="page-view"> 
+<button class="back-button" onclick="goHome()">← Back Home</button>
+
+<div class="card">  
 <h2>🤲 My Deen — Adhkar Library</h2>
 <p>Remember Allah throughout your day.</p>
 
@@ -553,8 +578,16 @@ html {
 
 <div id="adhkar-content"></div>
 </div>  
-  
+</div>  
+<div id="character-page" class="page-view">
+  <button class="back-button" onclick="goHome()">← Back Home</button>
 
+  <div class="card">
+    <h2>💚 Daily Character</h2>
+    <p>Build good habits and strengthen your character.</p>
+    <div id="character"></div>
+  </div>
+</div>
 <script>
 const adhkarData = {
 morning: [
@@ -1063,14 +1096,7 @@ function getTasbihCount() {
 
 function updateTasbihDisplay() {
   const count = getTasbihCount();
-
   document.getElementById("tasbihCount").textContent = count;
-  document.getElementById("tasbihProgress").textContent =
-    count + " / " + tasbihTarget;
-
-  const percentage = Math.min((count / tasbihTarget) * 100, 100);
-
-  document.getElementById("tasbihBar").style.width = percentage + "%";
 }
 
 function countTasbih() {
@@ -1092,18 +1118,56 @@ function changeDhikr() {
   updateTasbihDisplay();
 }
 
-function changeTarget() {
-  tasbihTarget = Number(document.getElementById("tasbihTarget").value);
-  localStorage.setItem("tasbihTarget", tasbihTarget);
-  updateTasbihDisplay();
-}
 
 document.getElementById("dhikrChoice").value = currentDhikr;
-document.getElementById("tasbihTarget").value = tasbihTarget;
+
 
 updateTasbihDisplay();
 
+// MY DEEN PAGE NAVIGATION
 
+function goHome() {
+  document.querySelectorAll(".page-view").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("home-page").classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+function openPage(pageId) {
+  document.getElementById("home-page").classList.add("hidden");
+
+  document.querySelectorAll(".page-view").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const page = document.getElementById(pageId);
+
+  if (page) {
+    page.classList.add("active");
+  }
+
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll(".home-tile").forEach(tile => {
+  tile.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    const pageId = this.getAttribute("href").substring(1);
+
+    if (pageId === "tasbih") {
+      document.getElementById("tasbih").scrollIntoView({
+        behavior: "smooth"
+      });
+      return;
+    }
+
+    openPage(pageId);
+  });
+});
+goHome();  
 </script>
 
  <script>
@@ -1112,6 +1176,6 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 </body>
-</html>
+</html> 
 
 
