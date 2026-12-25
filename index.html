@@ -16,8 +16,150 @@ h2{color:#174b38}
 .task{display:block;padding:12px;border-bottom:1px solid #eee}
 input{margin-right:10px;transform:scale(1.2)}
 button{background:#174b38;color:white;border:0;padding:12px;border-radius:9px}
-#progress{font-weight:bold;color:#174b38}
-</style>
+#progress{font-weight:bold;color:#174b38} 
+  
+/* MY DEEN NEW DESIGN */
+
+body {
+  font-family: Arial, sans-serif;
+  background: #002b1b;
+  color: #ffffff;
+  margin: 0;
+  padding: 15px;
+}
+
+header {
+  background: linear-gradient(145deg, #07552f, #002817);
+  color: white;
+  padding: 28px 15px;
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid #c9a43b;
+}
+
+header h1 {
+  font-size: 36px;
+  color: #f5d778;
+}
+
+header p {
+  color: white;
+}
+
+h2 {
+  color: #f5d778;
+}
+
+.card {
+  background: #06452b;
+  color: white;
+  padding: 16px;
+  margin: 15px 0;
+  border-radius: 14px;
+  border: 1px solid #247a49;
+}
+
+.task {
+  display: block;
+  padding: 12px;
+  border-bottom: 1px solid #286442;
+}
+
+button {
+  background: #c9a43b;
+  color: #002817;
+  border: 0;
+  padding: 12px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+#progress {
+  color: #f5d778;
+  font-weight: bold;
+}
+
+/* HOME SCREEN GRID */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.home-tile {
+  background: linear-gradient(145deg, #11683b, #064326);
+  border: 1px solid #2eaa61;
+  border-radius: 17px;
+  min-height: 115px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  padding: 8px 3px;
+  box-sizing: border-box;
+}
+
+.home-tile .tile-icon {
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+
+.home-tile strong {
+  font-size: 13px;
+}
+
+/* BOTTOM SHORTCUTS */
+
+.bottom-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.shortcut {
+  background: #07552f;
+  color: white;
+  border: 2px solid #e4bd4e;
+  border-radius: 16px;
+  padding: 15px 5px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.shortcut span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+
+/* FEATURE NAVIGATION */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.card, section {
+  scroll-margin-top: 15px;
+}
+
+@media (max-width: 350px) {
+  .dashboard {
+    gap: 7px;
+  }
+
+  .home-tile strong {
+    font-size: 11px;
+  }
+}
+  
+</style> 
 </head>
 <body>
 <header>
