@@ -1483,10 +1483,12 @@ document.querySelectorAll(".home-tile").forEach(tile => {
 goHome();  
 </script>
 
- <script>
+<script>
+// My Deen Service Worker
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");
 }
+
 </script>
 </body>
 </html> 
