@@ -1387,8 +1387,18 @@ function saveQuranReading() {
   const start = Number(document.getElementById("quran-start").value);
   const end = Number(document.getElementById("quran-end").value);
 
-  if (!surah.value || !start || !end || start < 1 || end < start) {
-    alert("Please select a Surah and enter valid ayah numbers.");
+  const surahNumber = Number(surah.value);
+  const maxAyah = surahAyahCounts[surahNumber - 1];
+
+  if (
+    !surah.value ||
+    !Number.isInteger(start) ||
+    !Number.isInteger(end) ||
+    start < 1 ||
+    end < start ||
+    end > maxAyah
+  ) {
+    alert("Please enter valid Ayah numbers. This Surah has " + maxAyah + " Ayahs.");
     return;
   }
 
