@@ -1528,14 +1528,10 @@ function adhkarStorageKey(id) {
   return "mydeen-adhkar-" + adhkarDateKey() + "-" + id;
 }
 
-
-
 function openAdhkarPage(section, pageId) {
-  showAdhkar(section);
   openPage(pageId);
+  showAdhkar(section);
 }
-
-
 
 function countAdhkar(id) {
   const key = adhkarStorageKey(id);
