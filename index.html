@@ -1616,20 +1616,26 @@ function goHome() {
 }
 
 function openPage(pageId) {
+  const page = document.getElementById(pageId);
+
+  if (!page) return;
+
+  history.pushState(
+    { myDeenPage: pageId },
+    "",
+    window.location.href
+  );
+
   document.getElementById("home-page").classList.add("hidden");
 
   document.querySelectorAll(".page-view").forEach(page => {
     page.classList.remove("active");
   });
 
-  const page = document.getElementById(pageId);
-
-  if (page) {
-    page.classList.add("active");
-  }
+  page.classList.add("active");
 
   window.scrollTo(0, 0);
-}
+} 
 
 document.querySelectorAll(".home-tile").forEach(tile => {
   tile.addEventListener("click", function(event) {
@@ -1652,30 +1658,46 @@ goHome();
 
 // MY DEEN EXIT CONFIRMATION
 
-history.pushState({ myDeen: true }, "", window.location.href);
+let allowMyDeenExit = false;
+
+history.pushState({ myDeenHome: true }, "", window.location.href);
 
 window.addEventListener("popstate", function () {
+
+  if (allowMyDeenExit) return;
 
   const currentPage = document.querySelector(".page-view.active");
 
   // If inside another page, return to dashboard
   if (currentPage) {
     goHome();
-    history.pushState({ myDeen: true }, "", window.location.href);
+
+    history.pushState(
+      { myDeenHome: true },
+      "",
+      window.location.href
+    );
+
     return;
   }
 
-  // Ask before exiting from dashboard
+  // Confirm before leaving the dashboard
   const confirmExit = confirm(
     "Are you sure you want to exit My Deen?"
   );
 
-  // Stay inside the app if Cancel is selected
   if (!confirmExit) {
-    history.pushState({ myDeen: true }, "", window.location.href);
+    history.pushState(
+      { myDeenHome: true },
+      "",
+      window.location.href
+    );
+  } else {
+    allowMyDeenExit = true;
+    history.back();
   }
 
-});
+}); 
 </script>
 
 <script src="./daily-verses.js"></script>
