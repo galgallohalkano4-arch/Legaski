@@ -1448,23 +1448,6 @@ function saveQuranReading() {
 }
 
 
-  const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
-
-  history.unshift({
-    surah: surah.options[surah.selectedIndex].text,
-    start: start,
-    end: end,
-    date: new Date().toLocaleDateString()
-  });
-
-  localStorage.setItem("quran-readings", JSON.stringify(history));
-
-  document.getElementById("quran-start").value = "";
-  document.getElementById("quran-end").value = "";
-
-  loadQuranHistory();
-  alert("Your Quran reading has been saved!");
-}
 function editQuranReading(index) {
   const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
   const item = history[index];
