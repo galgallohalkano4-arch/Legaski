@@ -1381,7 +1381,8 @@ surahSelect.addEventListener("change", function () {
     endInput.value = "";
   }
 });
-  
+ let editingQuranIndex = -1; 
+
 function saveQuranReading() {
   const surah = document.getElementById("quran-surah");
   const start = Number(document.getElementById("quran-start").value);
@@ -1404,6 +1405,51 @@ function saveQuranReading() {
 
   const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
 
+  if (editingQuranIndex >= 0) {
+    const oldReading = history[editingQuranIndex];
+
+    if (!oldReading) {
+      editingQuranIndex = -1;
+      alert("Reading not found. Please try again.");
+      return;
+    }
+
+    history[editingQuranIndex] = {
+      surah: surah.options[surah.selectedIndex].text,
+      start: start,
+      end: end,
+      date: oldReading.date
+    };
+
+    editingQuranIndex = -1;
+    alert("Your Quran reading has been updated!");
+  } else {
+    history.unshift({
+      surah: surah.options[surah.selectedIndex].text,
+      start: start,
+      end: end,
+      date: new Date().toLocaleDateString()
+    });
+
+    alert("Your Quran reading has been saved!");
+  }
+
+  localStorage.setItem("quran-readings", JSON.stringify(history));
+
+  document.getElementById("quran-start").value = "";
+  document.getElementById("quran-end").value = "";
+  surah.value = "";
+  document.getElementById("quran-start").max = "";
+  document.getElementById("quran-end").max = "";
+
+  document.querySelector('button[onclick="saveQuranReading()"]').textContent = "Save Quran Reading";
+
+  loadQuranHistory();
+}
+
+
+  const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
+
   history.unshift({
     surah: surah.options[surah.selectedIndex].text,
     start: start,
@@ -1419,19 +1465,64 @@ function saveQuranReading() {
   loadQuranHistory();
   alert("Your Quran reading has been saved!");
 }
+function editQuranReading(index) {
+  const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
+  const item = history[index];
 
+  if (!item) return;
+
+  editingQuranIndex = index;
+
+  const surahNumber = Number(item.surah.split(".")[0]);
+
+  document.getElementById("quran-surah").value = surahNumber;
+  document.getElementById("quran-surah").dispatchEvent(new Event("change"));
+
+  document.getElementById("quran-start").value = item.start;
+  document.getElementById("quran-end").value = item.end;
+
+  document.querySelector('button[onclick="saveQuranReading()"]').textContent = "Update Quran Reading";
+
+  alert("Reading loaded. Make your changes and tap Update Quran Reading.");
+}
+
+function deleteQuranReading(index) {
+  if (!confirm("Are you sure you want to delete this Quran reading?")) {
+    return;
+  }
+
+  const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
+
+  history.splice(index, 1);
+
+  localStorage.setItem("quran-readings", JSON.stringify(history));
+
+  loadQuranHistory();
+
+  alert("Quran reading deleted.");
+}
 function loadQuranHistory() {
   const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
 
   document.getElementById("quran-history").innerHTML =
-    history.length ? history.map(item =>
-      `<p style="padding:8px;border-bottom:1px solid #ddd;">
+    history.length ? history.map((item, index) =>
+      `<div style="padding:12px;border-bottom:1px solid #c9a43b;margin-bottom:10px;">
         <b>${item.surah}</b><br>
         Ayahs ${item.start}–${item.end}<br>
-        <small>${item.date}</small>
-      </p>`
+        <small>${item.date}</small><br><br>
+
+        <button onclick="editQuranReading(${index})"
+          style="background:#c9a43b;color:#002b1b;padding:8px 15px;border:0;border-radius:6px;">
+          ✏️ Edit
+        </button>
+
+        <button onclick="deleteQuranReading(${index})"
+          style="background:#9b2929;color:white;padding:8px 15px;border:0;border-radius:6px;">
+          🗑️ Delete
+        </button>
+      </div>`
     ).join("") : "<p>No reading recorded yet. Start today!</p>";
-}
+} 
 
   
 loadQuranHistory();
