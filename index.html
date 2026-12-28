@@ -769,9 +769,22 @@ body {
     📖<span>Quran Tracker</span>
   </a>
 
-  <a href="#adhkar-page" class="home-tile">
-    📿<span>Adhkar Library</span>
-  </a>
+
+<a href="javascript:void(0)" onclick="openAdhkarPage('morning','morning-adhkar-page')" class="home-tile">
+  🌅<span>Morning Adhkar</span>
+</a>
+
+<a href="javascript:void(0)" onclick="openAdhkarPage('evening','evening-adhkar-page')" class="home-tile">
+  🌇<span>Evening Adhkar</span>
+</a>
+
+<a href="javascript:void(0)" onclick="openAdhkarPage('sleep','sleep-adhkar-page')" class="home-tile">
+  🌙<span>Before Sleeping</span>
+</a>
+
+<a href="javascript:void(0)" onclick="openAdhkarPage('general','general-dhikr-page')" class="home-tile">
+  📿<span>General Dhikr</span>
+</a>
 
   <a href="#dua-page" class="home-tile">
     🤲<span>Dua Library</span>
@@ -1203,23 +1216,47 @@ body {
 </section>
   </div> 
 
-<div id="adhkar-page" class="page-view"> 
-<button class="back-button" onclick="goHome()">← Back Home</button>
 
-<div class="card">  
-<h2>🤲 My Deen — Adhkar Library</h2>
-<p>Remember Allah throughout your day.</p>
-
-<div class="adhkar-tabs">
-<button onclick="showAdhkar('morning')">🌅 Morning</button>
-<button onclick="showAdhkar('evening')">🌙 Evening</button>
-<button onclick="showAdhkar('sleep')">🛏️ Before Sleep</button>
-<button onclick="showAdhkar('general')">📿 General Dhikr</button>
+<!-- MORNING ADHKAR PAGE -->
+<div id="morning-adhkar-page" class="page-view">
+  <button class="back-button" onclick="goHome()">← Back Home</button>
+  <div class="card">
+    <h2>🌅 Morning Adhkar</h2>
+    <p>Remember Allah every morning.</p>
+    <div id="morning-adhkar-content"></div>
+  </div>
 </div>
 
-<div id="adhkar-content"></div>
-</div>  
-</div>  
+<!-- EVENING ADHKAR PAGE -->
+<div id="evening-adhkar-page" class="page-view">
+  <button class="back-button" onclick="goHome()">← Back Home</button>
+  <div class="card">
+    <h2>🌇 Evening Adhkar</h2>
+    <p>Remember Allah every evening.</p>
+    <div id="evening-adhkar-content"></div>
+  </div>
+</div>
+
+<!-- BEFORE SLEEPING PAGE -->
+<div id="sleep-adhkar-page" class="page-view">
+  <button class="back-button" onclick="goHome()">← Back Home</button>
+  <div class="card">
+    <h2>🌙 Before Sleeping</h2>
+    <p>Remember Allah before going to sleep.</p>
+    <div id="sleep-adhkar-content"></div>
+  </div>
+</div>
+
+<!-- GENERAL DHIKR PAGE -->
+<div id="general-dhikr-page" class="page-view">
+  <button class="back-button" onclick="goHome()">← Back Home</button>
+  <div class="card">
+    <h2>📿 General Dhikr</h2>
+    <p>Remember Allah throughout the day.</p>
+    <div id="general-adhkar-content"></div>
+  </div>
+</div>
+
 <div id="character-page" class="page-view">
   <button class="back-button" onclick="goHome()">← Back Home</button>
 
@@ -1491,32 +1528,14 @@ function adhkarStorageKey(id) {
   return "mydeen-adhkar-" + adhkarDateKey() + "-" + id;
 }
 
-function showAdhkar(section) {
-  const area = document.getElementById("adhkar-content");
-  const items = adhkarData[section] || [];
 
-  area.innerHTML = items.map(item => {
-    const count = Number(localStorage.getItem(
-      adhkarStorageKey(item.id)
-    ) || 0);
 
-    return `
-      <div class="card">
-        <h3>${item.title}</h3>
-        <p dir="rtl" style="font-size:25px;line-height:2;text-align:right">
-          ${item.arabic}
-        </p>
-        <p><b>Pronunciation:</b> ${item.transliteration}</p>
-        <p><b>Meaning:</b> ${item.meaning}</p>
-        <p><b>Reference:</b> ${item.source}</p>
-        <p><b>Sunnah guidance:</b> ${item.recommendation}</p>
-        <p style="font-size:20px">Count: <b id="count-${item.id}">${count}</b></p>
-        <button onclick="countAdhkar('${item.id}')">+1</button>
-        <button onclick="resetAdhkar('${item.id}','${section}')">Reset</button>
-      </div>
-    `;
-  }).join("");
+function openAdhkarPage(section, pageId) {
+  showAdhkar(section);
+  openPage(pageId);
 }
+
+
 
 function countAdhkar(id) {
   const key = adhkarStorageKey(id);
@@ -1532,7 +1551,7 @@ function resetAdhkar(id, section) {
   showAdhkar(section);
 }
 
-showAdhkar("morning");
+
 </script>
 
 
