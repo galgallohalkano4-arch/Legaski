@@ -1360,7 +1360,28 @@ surahNames.forEach((name, index) => {
   option.textContent = (index + 1) + ". " + name;
   surahSelect.appendChild(option);
 });
+surahSelect.addEventListener("change", function () {
+  const selectedSurah = Number(this.value);
+  const maxAyah = surahAyahCounts[selectedSurah - 1];
 
+  const startInput = document.getElementById("quran-start");
+  const endInput = document.getElementById("quran-end");
+
+  startInput.max = maxAyah;
+  endInput.max = maxAyah;
+
+  startInput.placeholder = "1 - " + maxAyah;
+  endInput.placeholder = "1 - " + maxAyah;
+
+  if (Number(startInput.value) > maxAyah) {
+    startInput.value = "";
+  }
+
+  if (Number(endInput.value) > maxAyah) {
+    endInput.value = "";
+  }
+});
+  
 function saveQuranReading() {
   const surah = document.getElementById("quran-surah");
   const start = Number(document.getElementById("quran-start").value);
