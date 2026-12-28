@@ -777,38 +777,48 @@ body {
     🤲<span>Dua Library</span>
   </a>
 
-  <a href="#tasbih" class="home-tile">
-    📿<span>Digital Tasbih</span>
-  </a>
+<a href="#tasbih-page" class="home-tile">
+  📿
+  <span>Digital Tasbih</span>
+</a> 
 
   <a href="#character-page" class="home-tile">
     💚<span>Daily Character</span>
   </a>
 
 </div> 
-   <div class="card" id="tasbih"> 
-  <h2>📿 Digital Tasbih</h2>
-  <p>Remember Allah throughout your day.</p>
 
-  <label for="dhikrChoice">Choose your Dhikr</label>
-  <select id="dhikrChoice" onchange="changeDhikr()">
-    <option value="SubhanAllah">سُبْحَانَ اللَّهِ — SubhanAllah</option>
-    <option value="Alhamdulillah">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
-    <option value="AllahuAkbar">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
-  </select>
-
-  <h1 id="tasbihCount" style="text-align:center;font-size:55px;">0</h1>
-  <p style="text-align:center;">Your Dhikr Count</p>
-
-
-    <div style="text-align:center;margin-top:15px;">
-  <button onclick="countTasbih()">📿 Count</button>
-  <button onclick="resetTasbih()">Reset</button>
-    </div> 
-     
-  </div>
 </div> 
 
+
+<!-- DIGITAL TASBIH PAGE -->
+
+<div id="tasbih-page" class="page-view">
+
+  <button class="back-button" onclick="goHome()">
+    ← Back Home
+  </button>
+
+   <div class="card" id="tasbih">   
+  <h2>📿 Digital Tasbih</h2>  
+  <p>Remember Allah throughout your day.</p>  <label for="dhikrChoice">Choose your Dhikr</label>
+<select id="dhikrChoice" onchange="changeDhikr()">
+<option value="SubhanAllah">سُبْحَانَ اللَّهِ — SubhanAllah</option>
+<option value="Alhamdulillah">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
+<option value="AllahuAkbar">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
+</select>
+
+  <h1 id="tasbihCount" style="text-align:center;font-size:55px;">0</h1>  
+  <p style="text-align:center;">Your Dhikr Count</p>  <div style="text-align:center;margin-top:15px;">
+
+<button onclick="countTasbih()">📿 Count</button>
+<button onclick="resetTasbih()">Reset</button>
+</div>
+
+  </div>  
+</div>
+
+</div>
 
 <!-- FULL YEAR CALENDAR PAGE -->
 
@@ -1192,12 +1202,6 @@ body {
   </div>
 </section>
   </div> 
-  
-
-
-
-
-
 
 <div id="adhkar-page" class="page-view"> 
 <button class="back-button" onclick="goHome()">← Back Home</button>
