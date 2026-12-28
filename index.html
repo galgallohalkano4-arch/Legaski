@@ -1518,6 +1518,61 @@ recommendation:"No fixed daily number for this wording."
 ]
 };
 
+function showAdhkar(section) {
+
+  const contentIds = {
+    morning: "morning-adhkar-content",
+    evening: "evening-adhkar-content",
+    sleep: "sleep-adhkar-content",
+    general: "general-adhkar-content"
+  };
+
+  const area = document.getElementById(contentIds[section]);
+
+  if (!area || !adhkarData[section]) return;
+
+  area.innerHTML = "";
+
+  adhkarData[section].forEach(item => {
+
+    const key = adhkarStorageKey(item.id);
+    const count = Number(localStorage.getItem(key) || 0);
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>${item.title}</h3>
+
+      <p dir="rtl" style="font-size:26px; line-height:2;">
+        ${item.arabic}
+      </p>
+
+      <p>${item.transliteration}</p>
+
+      <p>${item.meaning}</p>
+
+      <p><strong>Source:</strong> ${item.source}</p>
+
+      <p><strong>Recommended:</strong> ${item.recommendation}</p>
+
+      <h3>
+        Count: <span id="count-${item.id}">${count}</span>
+      </h3>
+
+      <button onclick="countAdhkar('${item.id}')">
+        +1 Count
+      </button>
+
+      <button onclick="resetAdhkar('${item.id}', '${section}')">
+        Reset
+      </button>
+    `;
+
+    area.appendChild(card);
+  });
+}
+ 
 function adhkarDateKey() {
   const d = new Date();
   return d.getFullYear() + "-" +
