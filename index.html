@@ -1647,7 +1647,35 @@ document.querySelectorAll(".home-tile").forEach(tile => {
     openPage(pageId);
   });
 });
-goHome();  
+
+goHome();
+
+// MY DEEN EXIT CONFIRMATION
+
+history.pushState({ myDeen: true }, "", window.location.href);
+
+window.addEventListener("popstate", function () {
+
+  const currentPage = document.querySelector(".page-view.active");
+
+  // If inside another page, return to dashboard
+  if (currentPage) {
+    goHome();
+    history.pushState({ myDeen: true }, "", window.location.href);
+    return;
+  }
+
+  // Ask before exiting from dashboard
+  const confirmExit = confirm(
+    "Are you sure you want to exit My Deen?"
+  );
+
+  // Stay inside the app if Cancel is selected
+  if (!confirmExit) {
+    history.pushState({ myDeen: true }, "", window.location.href);
+  }
+
+});
 </script>
 
 <script src="./daily-verses.js"></script>
