@@ -1484,28 +1484,77 @@ function deleteQuranReading(index) {
 
   alert("Quran reading deleted.");
 }
+
+
 function loadQuranHistory() {
   const history = JSON.parse(localStorage.getItem("quran-readings") || "[]");
 
   document.getElementById("quran-history").innerHTML =
     history.length ? history.map((item, index) =>
-      `<div style="padding:12px;border-bottom:1px solid #c9a43b;margin-bottom:10px;">
-        <b>${item.surah}</b><br>
-        Ayahs ${item.start}–${item.end}<br>
-        <small>${item.date}</small><br><br>
+      `<div style="
+        display:grid;
+        grid-template-columns:minmax(0,1fr) auto;
+        align-items:center;
+        gap:10px;
+        background:#06452b;
+        border:2px solid #c9a43b;
+        border-radius:16px;
+        padding:16px 12px;
+        margin-bottom:16px;
+        box-sizing:border-box;
+        width:100%;
+      ">
 
-        <button onclick="editQuranReading(${index})"
-          style="background:#c9a43b;color:#002b1b;padding:8px 15px;border:0;border-radius:6px;">
-          ✏️ Edit
-        </button>
+        <div style="min-width:0;color:white;">
+          <b style="font-size:18px;color:#f5d778;">
+            ${item.surah}
+          </b>
+          <div style="margin-top:8px;">
+            Ayahs ${item.start}–${item.end}
+          </div>
+          <small style="display:block;margin-top:8px;color:#ddd;">
+            ${item.date}
+          </small>
+        </div>
 
-        <button onclick="deleteQuranReading(${index})"
-          style="background:#9b2929;color:white;padding:8px 15px;border:0;border-radius:6px;">
-          🗑️ Delete
-        </button>
+        <div style="
+          display:flex;
+          gap:8px;
+          align-items:center;
+        ">
+
+          <button onclick="editQuranReading(${index})"
+            style="
+              width:65px;
+              height:65px;
+              background:#c9a43b;
+              color:#002b1b;
+              border:0;
+              border-radius:12px;
+              font-size:13px;
+              font-weight:bold;
+            ">
+            ✏️<br>Edit
+          </button>
+
+          <button onclick="deleteQuranReading(${index})"
+            style="
+              width:65px;
+              height:65px;
+              background:#a52a2a;
+              color:white;
+              border:0;
+              border-radius:12px;
+              font-size:13px;
+              font-weight:bold;
+            ">
+            🗑️<br>Delete
+          </button>
+
+        </div>
       </div>`
     ).join("") : "<p>No reading recorded yet. Start today!</p>";
-} 
+}
 
   
 loadQuranHistory();
