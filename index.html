@@ -559,6 +559,60 @@ body {
   border-radius: 50%;
   font-weight: bold;
 } 
+  /* INDIVIDUAL MONTH VIEW */
+
+.month-overview {
+  width: 100%;
+  min-height: 65px;
+  border: none;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+.months-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.month-days-detail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  background: #ffffff;
+  color: #30343b;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.month-days-detail span {
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.month-days-detail .weekday {
+  font-weight: bold;
+  color: #606873;
+}
+
+.month-days-detail .today {
+  background: #55bdeb;
+  color: #17232b;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+#calendar-month-detail > button {
+  background: #ffffff;
+  color: #30343b;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: bold;
+  margin-bottom: 15px;
+} 
 </style> 
 </head>
 <body> 
@@ -662,6 +716,8 @@ body {
      
   </div>
 </div> 
+
+
 <!-- FULL YEAR CALENDAR PAGE -->
 
 <div id="calendar-page" class="page-view">
@@ -673,40 +729,65 @@ body {
     <h1>📅 My Deen Calendar</h1>
 
     <div id="calendar-today"></div>
-<!-- GREGORIAN CALENDAR -->
 
-<div class="calendar-section">
+    <!-- YEAR OVERVIEW -->
 
-  <h2>☀️ Gregorian Calendar</h2>
+    <div id="calendar-overview">
 
-  <div class="calendar-year-controls">
-    <button onclick="changeCalendarYear('gregorian', -1)">❮</button>
-    <h3 id="gregorian-year"></h3>
-    <button onclick="changeCalendarYear('gregorian', 1)">❯</button>
+      <!-- GREGORIAN -->
+
+      <div class="calendar-section">
+
+        <h2>☀️ Gregorian Calendar</h2>
+
+        <div class="calendar-year-controls">
+          <button onclick="changeCalendarYear('gregorian', -1)">❮</button>
+          <h3 id="gregorian-year"></h3>
+          <button onclick="changeCalendarYear('gregorian', 1)">❯</button>
+        </div>
+
+        <div id="gregorian-calendar" class="months-grid"></div>
+
+      </div>
+
+      <!-- HIJRI -->
+
+      <div class="calendar-section">
+
+        <h2>🌙 Hijri Calendar</h2>
+
+        <div class="calendar-year-controls">
+          <button onclick="changeCalendarYear('hijri', -1)">❮</button>
+          <h3 id="hijri-year"></h3>
+          <button onclick="changeCalendarYear('hijri', 1)">❯</button>
+        </div>
+
+        <div id="hijri-calendar" class="months-grid"></div>
+
+      </div>
+
+    </div>
+
+    <!-- INDIVIDUAL MONTH VIEW -->
+
+    <div id="calendar-month-detail" style="display:none;">
+
+      <button onclick="showCalendarOverview()">
+        ← Back to All Months
+      </button>
+
+      <h2 id="selected-month-title"></h2>
+
+      <div id="selected-month-days" class="month-days-detail"></div>
+
+    </div>
+
   </div>
-
-  <div id="gregorian-calendar" class="months-grid"></div>
 
 </div>
 
-<!-- HIJRI CALENDAR -->
+<!-- END FULL YEAR CALENDAR -->
 
-<div class="calendar-section">
-
-  <h2>🌙 Hijri Calendar</h2>
-
-  <div class="calendar-year-controls">
-    <button onclick="changeCalendarYear('hijri', -1)">❮</button>
-    <h3 id="hijri-year"></h3>
-    <button onclick="changeCalendarYear('hijri', 1)">❯</button>
-  </div>
-
-  <div id="hijri-calendar" class="months-grid"></div>
-
-</div> 
-  </div>
-
-</div>
 
 <!-- END FULL YEAR CALENDAR -->
 <div id="salah-page" class="page-view"> 
@@ -1918,6 +1999,7 @@ function renderFullYearCalendar() {
   renderHijriCalendar(todayKey);
 }
 
+
 function renderGregorianCalendar(todayKey) {
 
   document.getElementById("gregorian-year").textContent =
@@ -1926,42 +2008,26 @@ function renderGregorianCalendar(todayKey) {
   const container = document.getElementById("gregorian-calendar");
   container.innerHTML = "";
 
-  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const monthNames = [
+    "January", "February", "March", "April",
+    "May", "June", "July", "August",
+    "September", "October", "November", "December"
+  ];
 
-  for (let month = 0; month < 12; month++) {
+  monthNames.forEach((name, index) => {
 
-    const firstDay = new Date(calendarGregorianYear, month, 1);
-    const daysInMonth = new Date(calendarGregorianYear, month + 1, 0).getDate();
+    const monthCard = document.createElement("button");
 
-    let html = `
-      <div class="month-card">
-        <h4>${firstDay.toLocaleString("en", { month: "long" })}</h4>
-        <div class="month-days">
-    `;
+    monthCard.className = "month-card month-overview";
+    monthCard.textContent = name;
 
-    weekdays.forEach(day => {
-      html += `<span class="weekday">${day[0]}</span>`;
-    });
+    monthCard.onclick = function() {
+      openCalendarMonth("gregorian", index);
+    };
 
-    for (let i = 0; i < firstDay.getDay(); i++) {
-      html += `<span></span>`;
-    }
+    container.appendChild(monthCard);
 
-    for (let day = 1; day <= daysInMonth; day++) {
-
-      const date = new Date(calendarGregorianYear, month, day);
-      const isToday = calendarDateKey(date) === todayKey;
-
-      html += `
-        <span class="${isToday ? "today" : ""}">
-          ${day}
-        </span>
-      `;
-    }
-
-    html += `</div></div>`;
-    container.innerHTML += html;
-  }
+  });
 }
 
 function renderHijriCalendar(todayKey) {
@@ -1972,69 +2038,117 @@ function renderHijriCalendar(todayKey) {
   const container = document.getElementById("hijri-calendar");
   container.innerHTML = "";
 
-  const months = Array.from({ length: 12 }, () => []);
+  hijriMonthNames.forEach((name, index) => {
 
-  // Find the Gregorian dates belonging to this Hijri year
-  const approximateGregorianYear = Math.floor(
-    622 + (calendarHijriYear - 1) * 354.367 / 365.2425
-  );
+    const monthCard = document.createElement("button");
 
-  const start = new Date(approximateGregorianYear - 1, 0, 1);
-  const end = new Date(approximateGregorianYear + 4, 0, 1);
+    monthCard.className = "month-card month-overview";
+    monthCard.textContent = name;
 
-  for (
-    let date = new Date(start);
-    date < end;
-    date.setDate(date.getDate() + 1)
-  ) {
+    monthCard.onclick = function() {
+      openCalendarMonth("hijri", index + 1);
+    };
 
-    const parts = getHijriParts(date);
+    container.appendChild(monthCard);
 
-    if (parts.year === calendarHijriYear &&
-        parts.month >= 1 && parts.month <= 12) {
+  });
+} 
+function openCalendarMonth(type, monthIndex) {
 
-      months[parts.month - 1].push(new Date(date));
-    }
-  }
+  document.getElementById("calendar-overview").style.display = "none";
+  document.getElementById("calendar-month-detail").style.display = "block";
+
+  const title = document.getElementById("selected-month-title");
+  const daysContainer = document.getElementById("selected-month-days");
+
+  daysContainer.innerHTML = "";
 
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-  months.forEach((dates, index) => {
+  let dates = [];
+  let monthName = "";
 
-    if (dates.length === 0) return;
+  if (type === "gregorian") {
 
-    let html = `
-      <div class="month-card">
-        <h4>${hijriMonthNames[index]}</h4>
-        <div class="month-days">
-    `;
+    const year = calendarGregorianYear;
 
-    weekdays.forEach(day => {
-      html += `<span class="weekday">${day[0]}</span>`;
-    });
+    monthName = new Date(year, monthIndex, 1).toLocaleString("en", {
+      month: "long"
+    }) + " " + year;
 
-    const firstWeekday = dates[0].getDay();
+    const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
 
-    for (let i = 0; i < firstWeekday; i++) {
-      html += `<span></span>`;
+    for (let day = 1; day <= daysInMonth; day++) {
+      dates.push(new Date(year, monthIndex, day));
+    }
+
+  } else {
+
+    const year = calendarHijriYear;
+
+    monthName = hijriMonthNames[monthIndex - 1] + " " + year + " AH";
+
+    const approximateGregorianYear = Math.floor(
+      622 + (year - 1) * 354.367 / 365.2425
+    );
+
+    const start = new Date(approximateGregorianYear - 1, 0, 1);
+    const end = new Date(approximateGregorianYear + 4, 0, 1);
+
+    for (
+      let date = new Date(start);
+      date < end;
+      date.setDate(date.getDate() + 1)
+    ) {
+
+      const parts = getHijriParts(date);
+
+      if (parts.year === year && parts.month === monthIndex) {
+        dates.push(new Date(date));
+      }
+    }
+
+  }
+
+  title.textContent = monthName;
+
+  weekdays.forEach(day => {
+    const span = document.createElement("span");
+    span.className = "weekday";
+    span.textContent = day;
+    daysContainer.appendChild(span);
+  });
+
+  if (dates.length > 0) {
+
+    for (let i = 0; i < dates[0].getDay(); i++) {
+      daysContainer.appendChild(document.createElement("span"));
     }
 
     dates.forEach(date => {
 
-      const hijriDay = getHijriParts(date).day;
-      const isToday = calendarDateKey(date) === todayKey;
+      const parts = type === "hijri" ? getHijriParts(date) : null;
+      const dayNumber = type === "hijri" ? parts.day : date.getDate();
 
-      html += `
-        <span class="${isToday ? "today" : ""}">
-          ${hijriDay}
-        </span>
-      `;
+      const span = document.createElement("span");
+      span.textContent = dayNumber;
+
+      if (calendarDateKey(date) === calendarDateKey(new Date())) {
+        span.className = "today";
+      }
+
+      daysContainer.appendChild(span);
     });
 
-    html += `</div></div>`;
-    container.innerHTML += html;
-  });
+  }
 }
+
+function showCalendarOverview() {
+
+  document.getElementById("calendar-month-detail").style.display = "none";
+  document.getElementById("calendar-overview").style.display = "block";
+
+} 
 
 function changeCalendarYear(type, amount) {
 
