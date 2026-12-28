@@ -1850,6 +1850,199 @@ window.addEventListener("popstate", function () {
   }
 
 }); 
+
+// ==================================
+// MY DEEN FULL YEAR CALENDAR
+// ==================================
+
+let calendarGregorianYear = new Date().getFullYear();
+
+const hijriFormatter = new Intl.DateTimeFormat(
+  "en-US-u-ca-islamic-umalqura-nu-latn",
+  {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  }
+);
+
+const hijriMonthFormatter = new Intl.DateTimeFormat(
+  "en-US-u-ca-islamic-umalqura",
+  { month: "long" }
+);
+
+function getHijriParts(date) {
+  const parts = hijriFormatter.formatToParts(date);
+
+  return {
+    year: Number(parts.find(p => p.type === "year").value),
+    month: Number(parts.find(p => p.type === "month").value),
+    day: Number(parts.find(p => p.type === "day").value)
+  };
+}
+
+let calendarHijriYear = getHijriParts(new Date()).year;
+
+function calendarDateKey(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+function renderFullYearCalendar() {
+
+  const today = new Date();
+  const todayKey = calendarDateKey(today);
+
+  document.getElementById("calendar-today").textContent =
+    "Today: " + today.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }) + " | " +
+    hijriFormatter.format(today) + " AH";
+
+  renderGregorianCalendar(todayKey);
+  renderHijriCalendar(todayKey);
+}
+
+function renderGregorianCalendar(todayKey) {
+
+  document.getElementById("gregorian-year").textContent =
+    calendarGregorianYear;
+
+  const container = document.getElementById("gregorian-calendar");
+  container.innerHTML = "";
+
+  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  for (let month = 0; month < 12; month++) {
+
+    const firstDay = new Date(calendarGregorianYear, month, 1);
+    const daysInMonth = new Date(calendarGregorianYear, month + 1, 0).getDate();
+
+    let html = `
+      <div class="month-card">
+        <h4>${firstDay.toLocaleString("en", { month: "long" })}</h4>
+        <div class="month-days">
+    `;
+
+    weekdays.forEach(day => {
+      html += `<span class="weekday">${day[0]}</span>`;
+    });
+
+    for (let i = 0; i < firstDay.getDay(); i++) {
+      html += `<span></span>`;
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+
+      const date = new Date(calendarGregorianYear, month, day);
+      const isToday = calendarDateKey(date) === todayKey;
+
+      html += `
+        <span class="${isToday ? "today" : ""}">
+          ${day}
+        </span>
+      `;
+    }
+
+    html += `</div></div>`;
+    container.innerHTML += html;
+  }
+}
+
+function renderHijriCalendar(todayKey) {
+
+  document.getElementById("hijri-year").textContent =
+    calendarHijriYear + " AH";
+
+  const container = document.getElementById("hijri-calendar");
+  container.innerHTML = "";
+
+  const months = Array.from({ length: 12 }, () => []);
+
+  // Find the Gregorian dates belonging to this Hijri year
+  const approximateGregorianYear = Math.floor(
+    622 + (calendarHijriYear - 1) * 354.367 / 365.2425
+  );
+
+  const start = new Date(approximateGregorianYear - 1, 0, 1);
+  const end = new Date(approximateGregorianYear + 2, 0, 1);
+
+  for (
+    let date = new Date(start);
+    date < end;
+    date.setDate(date.getDate() + 1)
+  ) {
+
+    const parts = getHijriParts(date);
+
+    if (parts.year === calendarHijriYear &&
+        parts.month >= 1 && parts.month <= 12) {
+
+      months[parts.month - 1].push(new Date(date));
+    }
+  }
+
+  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  months.forEach((dates, index) => {
+
+    if (dates.length === 0) return;
+
+    let html = `
+      <div class="month-card">
+        <h4>${hijriMonthFormatter.format(dates[0])}</h4>
+        <div class="month-days">
+    `;
+
+    weekdays.forEach(day => {
+      html += `<span class="weekday">${day[0]}</span>`;
+    });
+
+    const firstWeekday = dates[0].getDay();
+
+    for (let i = 0; i < firstWeekday; i++) {
+      html += `<span></span>`;
+    }
+
+    dates.forEach(date => {
+
+      const hijriDay = getHijriParts(date).day;
+      const isToday = calendarDateKey(date) === todayKey;
+
+      html += `
+        <span class="${isToday ? "today" : ""}">
+          ${hijriDay}
+        </span>
+      `;
+    });
+
+    html += `</div></div>`;
+    container.innerHTML += html;
+  });
+}
+
+function changeCalendarYear(type, amount) {
+
+  if (type === "gregorian") {
+    calendarGregorianYear += amount;
+  }
+
+  if (type === "hijri") {
+    calendarHijriYear += amount;
+  }
+
+  renderFullYearCalendar();
+}
+
+// Initial calendar display
+renderFullYearCalendar();
+
+  
 </script>
 
 <script src="./daily-verses.js"></script>
